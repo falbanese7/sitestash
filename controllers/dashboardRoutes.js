@@ -86,6 +86,7 @@ router.get('/edit/:id', withAuth, async (req, res) => {
     const bookmarkData = await Bookmark.findOne({
       where: {
         id: req.params.id,
+        user_id: req.session.user_id,
       },
       attributes: ['id', 'URL', 'title', 'created_at'],
       include: [

@@ -18,8 +18,12 @@ const PORT = process.env.PORT || 3001;
 
 const hbs = exphbs.create({});
 
+if (!process.env.SESSION_SECRET) {
+  throw new Error('SESSION_SECRET must be set to a long random string');
+}
+
 const sess = {
-  secret: 'Super secret secret',
+  secret: process.env.SESSION_SECRET,
   cookie: {},
   resave: false,
   saveUninitialized: true,

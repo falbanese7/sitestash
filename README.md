@@ -21,6 +21,7 @@ Live Site: https://sitestash.herokuapp.com/
 
 - [Installation](#installation)
 - [Usage](#usage)
+- [Configuration](#configuration)
 - [How to Contribute](#how-to-contribute)
 - [Tests](#tests)
 - [Questions](#questions)
@@ -48,6 +49,14 @@ Visitors to the site will need to create an account first and login with their a
 
 ![Sitestash Edit-Post](./screenshots/Screen%20Shot%202022-07-07%20at%2011.27.50%20AM.png)
 
+
+## Configuration
+
+The server signs session cookies with the `SESSION_SECRET` environment variable and will not start without it. Set it in the environment or in a `.env` file, use a different value for each deployment, and keep it out of the repository. Changing it logs everyone out. To generate one:
+
+```
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
 ## How to Contribute
 

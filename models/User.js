@@ -6,6 +6,13 @@ class User extends Model {
   checkPassword(loginPw) {
     return bcrypt.compareSync(loginPw, this.password);
   }
+
+  // Never include the password hash when a user is sent as JSON
+  toJSON() {
+    const user = super.toJSON();
+    delete user.password;
+    return user;
+  }
 }
 
 User.init(
