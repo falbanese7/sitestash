@@ -8,6 +8,7 @@ router.get('/', async (req, res) => {
       where: {
         user_id: req.session.user_id,
       },
+      order: [['id', 'ASC']],
       include: [
         {
           model: Tag,
@@ -38,6 +39,7 @@ router.get('/create/', withAuth, async (req, res) => {
       where: {
         user_id: req.session.user_id,
       },
+      order: [['id', 'ASC']],
       attributes: ['id', 'URL', 'title', 'created_at'],
       include: [
         {
@@ -65,6 +67,7 @@ router.get('/create-tag/', withAuth, async (req, res) => {
   try {
     const tagData = await Tag.findAll({
       attributes: ['id', 'tag_name'],
+      order: [['id', 'ASC']],
     });
 
     const tags = tagData.map((tag) => tag.get({ plain: true }));

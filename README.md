@@ -30,6 +30,18 @@ Live Site: https://sitestash.herokuapp.com/
 
 There is no need to install this code. Just navigate to the deployed site at: https://sitestash-v2-8fa46c041f7e.herokuapp.com/
 
+### Database
+
+The app uses PostgreSQL. Settings are read from the environment or a `.env` file:
+
+| Variable | Purpose |
+| --- | --- |
+| `AIVEN_SERVICE_URI` | Service URI of the Aiven for PostgreSQL service |
+| `AIVEN_CA_CERT` | Contents of the Aiven CA certificate (`ca.pem`), required with `AIVEN_SERVICE_URI` |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PORT` | Local PostgreSQL, used when `AIVEN_SERVICE_URI` is not set (port defaults to 5432) |
+
+`npm run seed` drops all tables and loads sample data.
+
 ## Usage
 
 Visitors to the site will need to create an account first and login with their account to create new bookmarks. Users can also update existing bookmarks as well as delete them by going to their dashboard, clicking the "Edit Bookmark" button under an existing post, and selecting one of the options:

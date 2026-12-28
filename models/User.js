@@ -1,4 +1,4 @@
-const { Model, DataTypes } = require('sequelize');
+const { Model, DataTypes, col, fn } = require('sequelize');
 const bcrypt = require('bcrypt');
 const sequelize = require('../config/connection');
 
@@ -47,6 +47,14 @@ User.init(
         return updatedUserData;
       },
     },
+    // PostgreSQL's unique constraint on email is case-sensitive; this one is not
+    indexes: [
+      {
+        name: 'user_email_lower_unique',
+        unique: true,
+        fields: [fn('lower', col('email'))],
+      },
+    ],
     sequelize,
     timestamps: false,
     freezeTableName: true,

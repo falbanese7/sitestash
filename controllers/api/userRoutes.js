@@ -1,10 +1,12 @@
 const router = require('express').Router();
+const { col, fn, where } = require('sequelize');
 const { User, Bookmark, Tag } = require('../../models');
 
 router.get('/', async (req, res) => {
   try {
     const userData = await User.findAll({
       attributes: { exclude: ['password'] },
+      order: [['id', 'ASC']],
     });
     res.status(200).json(userData);
   } catch (e) {
@@ -59,7 +61,12 @@ router.post('/', async (req, res) => {
 router.post('/login', async (req, res) => {
   try {
     const userData = await User.findOne({
-      where: { username: req.body.username },
+      // PostgreSQL compares strings case-sensitively; keep logins case-insensitive
+      where: where(
+        fn('lower', col('username')),
+        req.body.username.toLowerCase()
+      ),
+      order: [['id', 'ASC']],
     });
 
     if (!userData) {
