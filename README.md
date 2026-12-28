@@ -21,6 +21,7 @@ Live Site: https://sitestash.herokuapp.com/
 
 - [Installation](#installation)
 - [Usage](#usage)
+- [Configuration](#configuration)
 - [How to Contribute](#how-to-contribute)
 - [Tests](#tests)
 - [Questions](#questions)
@@ -30,12 +31,32 @@ Live Site: https://sitestash.herokuapp.com/
 
 There is no need to install this code. Just navigate to the deployed site at: https://sitestash-v2-8fa46c041f7e.herokuapp.com/
 
+### Database
+
+The app uses PostgreSQL. Settings are read from the environment or a `.env` file:
+
+| Variable | Purpose |
+| --- | --- |
+| `AIVEN_SERVICE_URI` | Service URI of the Aiven for PostgreSQL service |
+| `AIVEN_CA_CERT` | Contents of the Aiven CA certificate (`ca.pem`), required with `AIVEN_SERVICE_URI` |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PORT` | Local PostgreSQL, used when `AIVEN_SERVICE_URI` is not set (port defaults to 5432) |
+
+`npm run seed` drops all tables and loads sample data.
+
 ## Usage
 
 Visitors to the site will need to create an account first and login with their account to create new bookmarks. Users can also update existing bookmarks as well as delete them by going to their dashboard, clicking the "Edit Bookmark" button under an existing post, and selecting one of the options:
 
 ![Sitestash Edit-Post](./screenshots/Screen%20Shot%202022-07-07%20at%2011.27.50%20AM.png)
 
+
+## Configuration
+
+The server signs session cookies with the `SESSION_SECRET` environment variable and will not start without it. Set it in the environment or in a `.env` file, use a different value for each deployment, and keep it out of the repository. Changing it logs everyone out. To generate one:
+
+```
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
 ## How to Contribute
 

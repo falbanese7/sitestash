@@ -4,7 +4,7 @@ const withAuth = require('../../utils/auth');
 
 router.get('/', async (req, res) => {
   try {
-    const tagData = await Tag.findAll({});
+    const tagData = await Tag.findAll({ order: [['id', 'ASC']] });
     if (tagData.length === 0) {
       res.status(404).json({ message: 'No tags to show.' });
       return;

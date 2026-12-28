@@ -2,9 +2,10 @@ const router = require('express').Router();
 const { Bookmark, User, Tag } = require('../../models');
 const withAuth = require('../../utils/auth');
 
-router.get('/', async (req, res) => {
+router.get('/', withAuth, async (req, res) => {
   try {
     const bookmarkData = await Bookmark.findAll({
+      where: { user_id: req.session.user_id },
       attributes: ['id', 'title', 'URL', 'created_at'],
       order: [['created_at', 'ASC']],
       include: [
@@ -15,17 +16,16 @@ router.get('/', async (req, res) => {
         { model: User, attributes: ['username'] },
       ],
     });
-    console.log(bookmarkData);
     res.status(200).json(bookmarkData);
   } catch (e) {
     res.status(400).json(e);
   }
 });
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', withAuth, async (req, res) => {
   try {
     const bookmarkData = await Bookmark.findOne({
-      where: { id: req.params.id },
+      where: { id: req.params.id, user_id: req.session.user_id },
       attributes: ['id', 'title', 'URL', 'created_at'],
       order: [['created_at', 'ASC']],
       include: [
@@ -79,21 +79,21 @@ router.post('/', withAuth, async (req, res) => {
 
 router.put('/:id', withAuth, async (req, res) => {
   try {
+    const where = { id: req.params.id, user_id: req.session.user_id };
+
+    // MySQL reports 0 updated rows when nothing changed, so check separately
+    if (!(await Bookmark.count({ where }))) {
+      res.status(404).json({ message: 'No matching record found!' });
+      return;
+    }
+
     const updatedBookmark = await Bookmark.update(
       {
         title: req.body.title,
         URL: req.body.URL,
       },
-      {
-        where: {
-          id: req.params.id,
-        },
-      }
+      { where }
     );
-    if (!updatedBookmark) {
-      res.status(404).json({ message: 'No matching record found!' });
-      return;
-    }
 
     res.status(200).json(updatedBookmark);
   } catch (e) {
