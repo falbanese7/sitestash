@@ -15,7 +15,7 @@ This website follows the MVC paradigm in its architectural structure, using Hand
 ![Sitestash Dashboard](./screenshots/Screen%20Shot%202022-07-07%20at%2011.36.21%20AM.png)
 ![Sitestash Add Bookmark](./screenshots/Screen%20Shot%202022-07-07%20at%2011.21.54%20AM.png)
 
-Live Site: https://sitestash.herokuapp.com/
+Live Site: https://sitestash.onrender.com/
 
 ## Table of Contents
 
@@ -29,7 +29,7 @@ Live Site: https://sitestash.herokuapp.com/
 
 ## Installation
 
-There is no need to install this code. Just navigate to the deployed site at: https://sitestash-v2-8fa46c041f7e.herokuapp.com/
+There is no need to install this code. Just navigate to the deployed site at: https://sitestash.onrender.com/
 
 ### Database
 
