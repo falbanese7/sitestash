@@ -1,9 +1,11 @@
 const router = require('express').Router();
 const { User, Bookmark, Tag } = require('../../models');
+const withAuth = require('../../utils/auth');
 
-router.get('/', async (req, res) => {
+router.get('/', withAuth, async (req, res) => {
   try {
     const userData = await User.findAll({
+      where: { id: req.session.user_id },
       attributes: { exclude: ['password'] },
     });
     res.status(200).json(userData);
@@ -12,9 +14,16 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', withAuth, async (req, res) => {
+  // Users can only read their own record
+  if (req.params.id !== String(req.session.user_id)) {
+    res.status(404).json({ message: 'No user found with that id!' });
+    return;
+  }
+
   try {
     const userData = await User.findByPk(req.params.id, {
+      attributes: { exclude: ['password'] },
       include: [
         {
           model: Bookmark,
@@ -52,7 +61,8 @@ router.post('/', async (req, res) => {
       res.status(200).json(userData);
     });
   } catch (e) {
-    res.status(400).json(e);
+    // Sequelize errors carry the submitted row and SQL, including the hash
+    res.status(400).json({ message: e.message });
   }
 });
 
